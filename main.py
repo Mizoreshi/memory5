@@ -20,7 +20,7 @@ import asyncio
 import secrets
 import httpx
 from datetime import datetime, timedelta, timezone
-ession_id = str(uuid.uuid4())[:8]from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.responses import StreamingResponse, JSONResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
