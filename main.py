@@ -1548,6 +1548,23 @@ async def api_get_memories(layer: int = None, active_only: bool = None):
         result["layer_stats"] = layer_stats
     return result
 
+@app.post("/api/memories")
+async def api_create_memory(request: Request):
+    data = await request.json()
+
+    content = data.get("content", "")
+
+    if not content:
+        return {"error": "content不能为空"}
+
+    memory_id = await save_memory(content)
+
+    return {
+        "success": True,
+        "memory_id": memory_id
+    }
+
+
 
 @app.get("/api/memories/search")
 async def api_search_memories(q: str = "", limit: int = 20):
