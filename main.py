@@ -1,3 +1,4 @@
+d.uuid4
 """
 AI Memory Gateway — 带记忆系统的 LLM 转发网关
 =============================================
@@ -19,7 +20,7 @@ import asyncio
 import secrets
 import httpx
 from datetime import datetime, timedelta, timezone
-from contextlib import asynccontextmanager
+ession_id = str(uuid.uuid4())[:8]from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.responses import StreamingResponse, JSONResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
@@ -1144,7 +1145,7 @@ async def _chat_completions_inner(request: Request):
         print(f"🔧 检测到 {len(tool_messages)} 条工具结果消息")
     
     # ---------- 生成 session ID ----------
-    session_id = str(uuid.uuid4())[:8]
+    session_id = request.headers.get("X-User-ID") or str(uuid.uuid4())[:8]
     
     # ---------- 分区缓存模式 ----------
     if CACHE_PARTITION_ENABLED and not skip_conversation_log:
